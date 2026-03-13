@@ -1,0 +1,19 @@
+{
+  "name": "distributed-file-sharing-system",
+  "version": "1.0.0",
+  "description": "Mini Distributed File Sharing System (Mini Cloud Storage)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "docx": "^8.4.0",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "puppeteer": "^24.39.0",
+    "socket.io": "^4.7.2"
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Distributed File Sharing System</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Distributed File Sharing</h1>
+        <p class="subtitle">Mini Cloud Storage — upload, share & collaborate</p>
+      </div>
+      <div class="user">
+        <div class="user-bubble">DS</div>
+      </div>
+    </div>
+  </header>
+
+  <canvas id="bgCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55"></canvas>
+
+  <main class="container" style="position:relative;z-index:1">
+    <section class="upload-card">
+      <h2>Upload</h2>
+      <p class="muted">Drag & drop or select a file to upload. Multiple clients see updates in real time.</p>
+
+      <form id="uploadForm" class="upload-form">
+        <input type="file" id="fileInput" name="file" hidden />
+        <div class="file-controls">
+          <label for="fileInput" class="btn outline" id="fileLabel">Choose file</label>
+          <span id="selectedName" class="selected-name">No file chosen</span>
+        </div>
+
+        <div class="controls">
+          <button type="submit" id="uploadBtn" class="btn primary">Upload</button>
+          <button type="button" id="refreshBtn" class="btn">Refresh</button>
+        </div>
+      </form>
+
+      <div class="progress" id="progressWrap" hidden>
+        <div id="progressBar"></div>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <section class="files-card">
+      <div class="files-head">
+        <h2>Files</h2>
+        <input id="searchInput" placeholder="Search files..." class="search" />
+      </div>
+
+      <table id="filesTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Uploaded</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="filesBody">
+          <tr><td colspan="4" class="muted">No files yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/bg.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
